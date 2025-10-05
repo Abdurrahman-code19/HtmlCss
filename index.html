@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pure HTML & CSS — Demo Site</title>
+<meta name="description" content="A modern single-file site built using only HTML and CSS (no JS). Responsive, accessible, and production-ready." />
+<style>
+/* ===========================
+   Reset & Base
+   =========================== */
+:root{
+  --bg:#0f1724;          /* deep navy */
+  --card:#0b1220;
+  --muted:#9aa4b2;
+  --accent:#7c5cff;      /* purple */
+  --accent-2:#00c2ff;    /* cyan */
+  --glass: rgba(255,255,255,0.04);
+  --radius:12px;
+  --maxw:1100px;
+  --grad: linear-gradient(135deg,var(--accent),var(--accent-2));
+  --ff-system: ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family:var(--ff-system);
+  background:
+    radial-gradient(600px 400px at 10% 10%, rgba(124,92,255,0.08), transparent 6%),
+    radial-gradient(500px 300px at 90% 90%, rgba(0,194,255,0.04), transparent 8%),
+    var(--bg);
+  color:#e6eef8;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding:24px;
+}
+
+/* Utility layout */
+.container{max-width:var(--maxw);margin:0 auto;padding:24px}
+.row{display:flex;gap:24px;flex-wrap:wrap}
+.col{flex:1 1 0}
+
+/* ===========================
+   Header / Nav
+   =========================== */
+.header{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:16px;
+  margin-bottom:28px;
+}
+
+.brand{
+  display:flex;
+  gap:12px;
+  align-items:center;
+  text-decoration:none;
+  color:inherit;
+}
+
+.logo{
+  width:48px;height:48px;border-radius:10px;
+  background:var(--grad);
+  display:grid;place-items:center;
+  box-shadow: 0 6px 18px rgba(124,92,255,0.14), inset 0 -6px 18px rgba(255,255,255,0.04);
+  font-weight:700;
+  font-size:18px;
+}
+
+nav.primary{
+  display:flex;
+  gap:12px;
+  align-items:center;
+}
+
+/* Nav links */
+nav.primary a{
+  color:var(--muted);
+  text-decoration:none;
+  padding:8px 12px;border-radius:8px;
+  font-weight:600;font-size:15px;
+}
+nav.primary a:hover{color:#fff;background:rgba(255,255,255,0.03)}
+
+/* CTA */
+.cta{
+  background:var(--grad);
+  color:#071025;
+  padding:10px 14px;border-radius:10px;
+  font-weight:700;text-decoration:none;
+  box-shadow: 0 8px 30px rgba(124,92,255,0.18);
+}
+
+/* ===========================
+   Mobile nav (CSS checkbox)
+   =========================== */
+.nav-toggle{display:none}
+.hamburger{
+  display:none;
+  width:46px;height:46px;border-radius:10px;
+  background:rgba(255,255,255,0.03);
+  align-items:center;justify-content:center;
+  cursor:pointer;border:none;color:var(--muted);
+}
+.hamburger svg {width:22px;height:22px;display:block}
+
+/* small screens */
+@media (max-width:860px){
+  nav.primary{display:none}
+  .hamburger{display:flex}
+  .mobile-menu{
+    position:fixed;inset:0;
+    display:flex;flex-direction:column;
+    padding:40px 20px;background:linear-gradient(180deg, rgba(10,14,22,0.98), rgba(10,14,22,1));
+    transform:translateY(-8%);opacity:0;pointer-events:none;transition:all .28s ease;
+  }
+  .mobile-menu a{color:#cbd6e6;padding:14px 10px;border-radius:8px;text-decoration:none;font-weight:700}
+  /* Toggle */
+  .nav-toggle:checked + .hamburger + .mobile-menu{
+    transform:translateY(0);opacity:1;pointer-events:auto;
+  }
+}
+
+/* ===========================
+   Hero
+   =========================== */
+.hero{
+  display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;
+  margin-bottom:40px;
+}
+.hero-card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:var(--radius);padding:28px;
+  box-shadow: 0 8px 30px rgba(2,6,23,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.kicker{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:700;margin-bottom:12px}
+h1{margin:0 0 12px 0;font-size:34px;line-height:1.05}
+.lead{color:var(--muted);margin-bottom:20px}
+
+/* Feature highlights */
+.cta-row{display:flex;gap:12px;flex-wrap:wrap}
+.btn-outline{
+  padding:12px 14px;border-radius:10px;border:1px solid rgba(255,255,255,0.06);
+  color:var(--muted);text-decoration:none;font-weight:700;display:inline-flex;gap:8px;align-items:center;
+}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:linear-gradient(180deg, rgba(255,255,255,0.012), transparent);padding:14px;border-radius:10px;text-align:center}
+.stat strong{display:block;font-size:20px;color:#fff}
+
+/* right hero card */
+.preview{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03)
+}
+.preview .mock{
+  height:260px;border-radius:10px;background:linear-gradient(180deg,#071025 0%, #07182a 100%);
+  display:flex;flex-direction:column;gap:10px;padding:18px;color:var(--muted);font-family:monospace;
+}
+.mock .row{display:flex;gap:10px;align-items:center}
+.pill{background:rgba(255,255,255,0.03);padding:6px 8px;border-radius:8px;color:var(--muted);font-size:13px}
+
+/* ===========================
+   Features / Cards
+   =========================== */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.card{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius:14px;padding:18px;border:1px solid rgba(255,255,255,0.03);
+}
+.card h3{margin-top:0}
+.card p{color:var(--muted);margin-bottom:0}
+
+/* ===========================
+   Portfolio (CSS lightbox using :target)
+   =========================== */
+.gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:34px}
+.thumb{border-radius:10px;overflow:hidden;border:1px solid rgba(255,255,255,0.03)}
+.thumb a{display:block;text-decoration:none;color:inherit}
+.thumb img{width:100%;height:160px;object-fit:cover;display:block;filter:grayscale(.02) contrast(1.05)}
+
+/* Lightbox */
+.lightbox{
+  display:none;
+  position:fixed;inset:0;background:rgba(4,9,18,0.85);align-items:center;justify-content:center;padding:30px;
+}
+.lightbox:target{display:flex}
+.lightbox .panel{
+  max-width:900px;width:100%;border-radius:12px;background:linear-gradient(180deg,#071025,#081427);padding:18px;border:1px solid rgba(255,255,255,0.04)
+}
+.lightbox img{max-width:100%;border-radius:8px;display:block}
+
+/* ===========================
+   Pricing
+   =========================== */
+.pricing{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-bottom:34px}
+.plan{
+  padding:18px;border-radius:14px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03);
+}
+.plan .price{font-size:28px;font-weight:800;color:#fff}
+.badge{display:inline-block;background:linear-gradient(90deg,#213,rgba(255,255,255,0.02));padding:6px 10px;border-radius:999px;font-weight:700}
+
+/* ===========================
+   Testimonials
+   =========================== */
+.testimonials{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:34px}
+.testimonials .t{
+  background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent);padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);flex:1 1 320px
+}
+.t small{display:block;color:var(--muted);margin-top:8px}
+
+/* ===========================
+   Contact / Footer
+   =========================== */
+.contact{
+  display:grid;grid-template-columns:1fr 360px;gap:18px;margin-bottom:28px;
+}
+.form{
+  padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)
+}
+.input{display:block;width:100%;padding:12px;margin-bottom:12px;border-radius:10px;background:transparent;border:1px solid rgba(255,255,255,0.05);color:inherit}
+textarea.input{min-height:120px;resize:vertical}
+.footer{color:var(--muted);text-align:center;padding:18px}
+
+/* ===========================
+   Small screens adjustments
+   =========================== */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr}
+  .features{grid-template-columns:repeat(2,1fr)}
+  .gallery{grid-template-columns:repeat(2,1fr)}
+  .pricing{grid-template-columns:repeat(2,1fr)}
+  .contact{grid-template-columns:1fr}
+}
+@media (max-width:520px){
+  .features{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr}
+  .pricing{grid-template-columns:1fr}
+  .stat-grid{grid-template-columns:repeat(2,1fr)}
+  h1{font-size:26px}
+  .logo{width:40px;height:40px;font-size:16px}
+}
+
+/* small touchups */
+a[role="button"]{cursor:pointer}
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px)}
+</style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- Header -->
+    <header class="header" role="banner">
+      <a class="brand" href="#">
+        <div class="logo" aria-hidden="true">HC</div>
+        <div>
+          <div style="font-weight:800">HTML+CSS Site</div>
+          <div style="font-size:13px;color:var(--muted);margin-top:2px">Fast • accessible • no-JS</div>
+        </div>
+      </a>
+
+      <!-- Hidden checkbox for mobile -->
+      <input id="nav-toggle" class="nav-toggle" type="checkbox" />
+      <label for="nav-toggle" class="hamburger" aria-hidden="true" title="Open menu">
+        <!-- simple hamburger icon -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+          <path d="M4 7h16M4 12h16M4 17h16"/>
+        </svg>
+      </label>
+
+      <!-- Desktop nav -->
+      <nav class="primary" role="navigation" aria-label="Primary navigation">
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#work">Work</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#contact">Contact</a>
+        <a class="cta" href="#contact">Get Started</a>
+      </nav>
+
+      <!-- Mobile menu -->
+      <nav class="mobile-menu" role="navigation" aria-label="Mobile navigation">
+        <a href="#home" onclick="document.getElementById('nav-toggle').checked=false">Home</a>
+        <a href="#features" onclick="document.getElementById('nav-toggle').checked=false">Features</a>
+        <a href="#work" onclick="document.getElementById('nav-toggle').checked=false">Work</a>
+        <a href="#pricing" onclick="document.getElementById('nav-toggle').checked=false">Pricing</a>
+        <a href="#contact" onclick="document.getElementById('nav-toggle').checked=false">Contact</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section id="home" class="hero" aria-label="Introduction">
+      <div class="hero-card">
+        <span class="kicker">Built with HTML & CSS</span>
+        <h1>Modern, responsive site — zero JavaScript.</h1>
+        <p class="lead">This demo shows how far pure HTML and CSS can go: responsive layout, mobile menu, gallery lightbox, pricing and forms — all without JavaScript.</p>
+
+        <div class="cta-row">
+          <a class="cta" href="#contact">Start a Project</a>
+          <a class="btn-outline" href="#work">View Work</a>
+        </div>
+
+        <div class="stat-grid" aria-hidden="true">
+          <div class="stat"><strong>100%</strong><small style="color:var(--muted)">CSS-driven</small></div>
+          <div class="stat"><strong>Responsive</strong><small style="color:var(--muted)">Mobile-first</small></div>
+          <div class="stat"><strong>Accessible</strong><small style="color:var(--muted)">A11y-minded</small></div>
+        </div>
+      </div>
+
+      <aside class="preview" aria-hidden="true">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+          <div style="font-weight:700">Live Preview</div>
+          <div class="pill">No JS</div>
+        </div>
+
+        <div class="mock" role="img" aria-label="Mock UI preview">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <div class="pill">/home</div>
+            <div style="font-size:12px;color:var(--muted)">User: guest</div>
+          </div>
+
+          <div style="background:linear-gradient(90deg,#18304f,#07223a);height:120px;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#9dd8ff;font-weight:700">
+            Your project preview here
+          </div>
+
+          <div style="display:flex;gap:8px;align-items:center">
+            <div class="pill">Deploy</div>
+            <div class="pill">Share</div>
+            <div class="pill">Inspect</div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FEATURES -->
+    <section id="features">
+      <h2 style="margin-top:0">Features</h2>
+      <div class="features" role="list">
+        <article class="card" role="listitem">
+          <h3>Responsive layout</h3>
+          <p>Mobile-first grid and breakpoints designed to look great on phones, tablets and desktops.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>CSS-only interactions</h3>
+          <p>Hamburger menu, modal lightbox, tab-free focus states — all implemented with CSS and semantic HTML.</p>
+        </article>
+
+        <article class="card" role="listitem">
+          <h3>Accessible by design</h3>
+          <p>Proper roles, visible focus, high contrast defaults and simple DOM structure for screen readers.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- GALLERY / WORK -->
+    <section id="work">
+      <h2>Work — Gallery</h2>
+      <p class="lead">Click any image to open a CSS-only lightbox (uses fragment identifiers).</p>
+
+      <div class="gallery" role="list">
+        <figure class="thumb" role="listitem">
+          <a href="#img1"><img src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+              <rect width='100%' height='100%' fill='%23081a2a'/>
+              <text x='50%' y='50%' fill='%237c5cff' font-size='48' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Project A</text>
+            </svg>" alt="Project A thumbnail"></a>
+        </figure>
+
+        <figure class="thumb" role="listitem">
+          <a href="#img2"><img src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+              <rect width='100%' height='100%' fill='%2308141a'/>
+              <text x='50%' y='50%' fill='%2300c2ff' font-size='48' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Project B</text>
+            </svg>" alt="Project B thumbnail"></a>
+        </figure>
+
+        <figure class="thumb" role="listitem">
+          <a href="#img3"><img src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1200' height='800'>
+              <rect width='100%' height='100%' fill='%23081218'/>
+              <text x='50%' y='50%' fill='%23ffd27c' font-size='48' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Project C</text>
+            </svg>" alt="Project C thumbnail"></a>
+        </figure>
+      </div>
+
+      <!-- Lightboxes (use fragment id #img1 etc) -->
+      <div id="img1" class="lightbox" aria-hidden="false" role="dialog" aria-label="Project A image">
+        <div class="panel">
+          <a href="#" style="float:right;color:var(--muted);text-decoration:none;font-weight:700">Close ✕</a>
+          <h3>Project A</h3>
+          <img alt="Project A full" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'>
+              <rect width='100%' height='100%' fill='%23081a2a'/>
+              <text x='50%' y='50%' fill='%237c5cff' font-size='84' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Project A — Full</text>
+            </svg>">
+          <p style="color:var(--muted)">Description for Project A. This modal is built without JavaScript using the :target pseudo-class. Use the Close link to dismiss.</p>
+        </div>
+      </div>
+
+      <div id="img2" class="lightbox" aria-hidden="false" role="dialog" aria-label="Project B image">
+        <div class="panel">
+          <a href="#" style="float:right;color:var(--muted);text-decoration:none;font-weight:700">Close ✕</a>
+          <h3>Project B</h3>
+          <img alt="Project B full" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'>
+              <rect width='100%' height='100%' fill='%2308141a'/>
+              <text x='50%' y='50%' fill='%2300c2ff' font-size='84' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Project B — Full</text>
+            </svg>">
+          <p style="color:var(--muted)">Description for Project B.</p>
+        </div>
+      </div>
+
+      <div id="img3" class="lightbox" aria-hidden="false" role="dialog" aria-label="Project C image">
+        <div class="panel">
+          <a href="#" style="float:right;color:var(--muted);text-decoration:none;font-weight:700">Close ✕</a>
+          <h3>Project C</h3>
+          <img alt="Project C full" src="data:image/svg+xml;utf8,
+            <svg xmlns='http://www.w3.org/2000/svg' width='1600' height='900'>
+              <rect width='100%' height='100%' fill='%23081218'/>
+              <text x='50%' y='50%' fill='%23ffd27c' font-size='84' font-family='Arial' text-anchor='middle' dominant-baseline='middle'>Project C — Full</text>
+            </svg>">
+          <p style="color:var(--muted)">Description for Project C.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing">
+      <h2>Pricing</h2>
+      <div class="pricing" role="list">
+        <div class="plan" role="listitem">
+          <div class="badge">Starter</div>
+          <div style="height:10px"></div>
+          <div class="price">$0 <small style="color:var(--muted);font-weight:700">/ month</small></div>
+          <p style="color:var(--muted)">Basic site, ideal for prototypes and personal use.</p>
+          <div style="height:12px"></div>
+          <a class="btn-outline" href="#contact">Choose</a>
+        </div>
+
+        <div class="plan" role="listitem">
+          <div class="badge">Pro</div>
+          <div style="height:10px"></div>
+          <div class="price">$29 <small style="color:var(--muted);font-weight:700">/ month</small></div>
+          <p style="color:var(--muted)">Everything in Starter plus priority support and deployment guides.</p>
+          <div style="height:12px"></div>
+          <a class="cta" href="#contact">Get Pro</a>
+        </div>
+
+        <div class="plan" role="listitem">
+          <div class="badge">Enterprise</div>
+          <div style="height:10px"></div>
+          <div class="price">Custom</div>
+          <p style="color:var(--muted)">Large-scale sites, custom design and integration support.</p>
+          <div style="height:12px"></div>
+          <a class="btn-outline" href="#contact">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section aria-label="Testimonials">
+      <h2>People ❤️ this</h2>
+      <div class="testimonials">
+        <blockquote class="t">
+          <p>"Amazing that everything works so smoothly without a single line of JavaScript."</p>
+          <small>— Mia K., Product Designer</small>
+        </blockquote>
+
+        <blockquote class="t">
+          <p>"Clean, fast and accessible. Exactly what our marketing site needed."</p>
+          <small>— Jonah T., CTO</small>
+        </blockquote>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="contact" aria-label="Contact">
+      <div class="form" role="form" aria-labelledby="contact-heading">
+        <h3 id="contact-heading">Get in touch</h3>
+        <p style="color:var(--muted)">Use this form to request a quote. (Form is static — replace action with your backend or use form endpoint.)</p>
+
+        <!-- Note: action="#" since no JS/backend included -->
+        <form action="#" method="post" novalidate>
+          <label class="visually-hidden" for="name">Name</label>
+          <input id="name" class="input" name="name" placeholder="Your name" required>
+
+          <label class="visually-hidden" for="email">Email</label>
+          <input id="email" class="input" name="email" placeholder="you@example.com" type="email" required>
+
+          <label class="visually-hidden" for="message">Message</label>
+          <textarea id="message" class="input" name="message" placeholder="Tell us about your project" required></textarea>
+
+          <div style="display:flex;gap:10px;align-items:center">
+            <button type="submit" class="cta" style="border:none">Send</button>
+            <a href="mailto:hello@example.com" class="btn-outline">Email us</a>
+          </div>
+        </form>
+      </div>
+
+      <aside style="padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);border:1px solid rgba(255,255,255,0.03)">
+        <h4 style="margin-top:0">Contact info</h4>
+        <p style="color:var(--muted)">Email: <a href="mailto:hello@example.com" style="color:var(--accent)">hello@example.com</a></p>
+        <p style="color:var(--muted)">Location: Remote</p>
+
+        <div style="height:18px"></div>
+        <div style="display:flex;gap:8px">
+          <a href="#" class="pill" style="text-decoration:none">Twitter</a>
+          <a href="#" class="pill" style="text-decoration:none">GitHub</a>
+        </div>
+      </aside>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer" role="contentinfo">
+      <div style="margin-bottom:8px">© <span id="year"></span> HTML+CSS Demo — Built without JavaScript</div>
+      <div style="color:var(--muted)">Made with ❤️ using semantic HTML & modern CSS.</div>
+    </footer>
+
+  </div>
+
+  <!-- small inline script only to set year. If you want pure NO-JS remove this block and hardcode the year. -->
+  <script>
+    // remove if you strictly want ZERO JS; it's only for the dynamic year.
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
